@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teens Renewed - Empowering Youth Through Meaningful Conversations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #2D3436;
+            letter-spacing: 0.3px;
+        }
+
+        /* Color Palette - Professional Yet Warm */
+        :root {
+            --coral: #E74C3C;
+            --peach: #F39C12;
+            --sunny: #F1C40F;
+            --mint: #27AE60;
+            --sky: #3498DB;
+            --purple: #8E44AD;
+            --pink: #E91E63;
+            --light-bg: #F8F9FA;
+            --dark-text: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #95A5A6;
+            --border: #ECF0F1;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: #BDC3C7;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            border-bottom-color: var(--coral);
+            color: var(--coral);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ECF0F1 0%, #BDC3C7 50%, #F8F9FA 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(231, 76, 60, 0.08);
+            border-radius: 50%;
+            top: -50px;
+            left: -100px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(52, 152, 219, 0.08);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: #5D6D7B;
+            margin: 1rem 0;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        .mission-statement {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid var(--coral);
+            border-radius: 4px;
+            font-size: 1.05rem;
+            color: #34495E;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--coral);
+            margin: 1rem auto 3rem;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 4px;
+            margin: 2rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--coral);
+            transition: all 0.3s ease;
+        }
+
+        .about-content:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-content h3 {
+            color: var(--coral);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .about-content p {
+            color: #5D6D7B;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .mission-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .mission-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+            color: #5D6D7B;
+            line-height: 1.8;
+        }
+
+        .mission-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Core Values */
+        .values {
+            background: var(--white);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: var(--light-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 3px solid var(--coral);
+        }
+
+        .value-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            color: var(--dark-text);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* Discussions Section */
+        .discussions {
+            background: var(--light-bg);
+        }
+
+        .discussions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .discussion-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .discussion-card:nth-child(1) { border-left-color: var(--coral); }
+        .discussion-card:nth-child(2) { border-left-color: var(--peach); }
+        .discussion-card:nth-child(3) { border-left-color: var(--sunny); }
+        .discussion-card:nth-child(4) { border-left-color: var(--mint); }
+        .discussion-card:nth-child(5) { border-left-color: var(--sky); }
+        .discussion-card:nth-child(6) { border-left-color: var(--purple); }
+        .discussion-card:nth-child(7) { border-left-color: var(--pink); }
+        .discussion-card:nth-child(8) { border-left-color: var(--coral); }
+        .discussion-card:nth-child(9) { border-left-color: var(--mint); }
+        .discussion-card:nth-child(10) { border-left-color: var(--sky); }
+
+        .discussion-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .discussion-card h3 {
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .discussion-card p {
+            color: #5D6D7B;
+            line-height: 1.8;
+        }
+
+        /* Community Voices */
+        .voices {
+            background: var(--white);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-top: 3px solid var(--coral);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .stars {
+            color: var(--sunny);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #34495E;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        /* Meet the Team */
+        .team {
+            background: var(--light-bg);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--coral);
+        }
+
+        .team-card:nth-child(2) {
+            border-top-color: var(--sky);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .team-card:nth-child(2) .team-avatar {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+        }
+
+        .team-card h3 {
+            color: var(--dark-text);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .team-card .role {
+            color: var(--coral);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-card:nth-child(2) .role {
+            color: var(--sky);
+        }
+
+        .team-card p {
+            color: #5D6D7B;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+
+        .interests-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .interests-title {
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .interests-list li {
+            padding: 0.4rem 0;
+            color: #5D6D7B;
+            font-size: 0.93rem;
+        }
+
+        .interests-list li::before {
+            content: '◆ ';
+            color: var(--coral);
+            margin-right: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-intro {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: #BDC3C7;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item p {
+            font-size: 1.05rem;
+            word-break: break-all;
+            color: #ECF0F1;
+        }
+
+        .contact-item a {
+            color: #3498DB;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--coral);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: rgba(231, 76, 60, 0.2);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .social-link:hover {
+            background: rgba(231, 76, 60, 0.4);
+            border-color: var(--coral);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 0;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            color: #BDC3C7;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        footer .copyright {
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div>
+                <div class="logo">TEENS RENEWED</div>
+                <div class="logo-subtitle">Youth Empowerment Initiative</div>
+            </div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#discussions">Topics</a></li>
+                <li><a href="#team">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>TEENS RENEWED</h1>
+            <p class="tagline">Creating Safe Spaces for Teenage Development</p>
+            <p class="subtitle">A Place to Learn. A Community to Belong. A Voice to Be Heard.</p>
+            <div class="mission-statement">
+                Helping teenagers grow through meaningful conversations, mental health awareness, leadership development, 
+                education, and real-life discussions that empower and inspire.
+            </div>
+            <div class="hero-buttons">
+                <button class="btn-primary">Learn More</button>
+                <button class="btn-secondary">Join Our Community</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Teens Renewed</h2>
+        <div class="section-divider"></div>
+
+        <div class="about-content">
+            <h3>Our Mission</h3>
+            <ul class="mission-list">
+                <li>Promote mental health awareness and emotional wellbeing among teenagers.</li>
+                <li>Encourage open, safe conversations about real-life issues and challenges.</li>
+                <li>Equip teenagers with essential life skills and leadership opportunities.</li>
+                <li>Build a supportive community where every voice is valued and heard.</li>
+                <li>Inspire young people to grow academically, emotionally, and socially.</li>
+            </ul>
+        </div>
+
+        <div class="about-content">
+            <h3>Our Vision</h3>
+            <p>
+                To raise a generation of emotionally healthy, informed, confident, and purpose-driven teenagers 
+                who positively impact their communities and become leaders of tomorrow.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Who We Are</h3>
+            <p>
+                Teens Renewed is a youth-led initiative dedicated to creating safe spaces where teenagers can learn, 
+                express themselves, ask difficult questions, and become confident leaders. We believe every teenager 
+                deserves to be heard, supported, and empowered regardless of their background.
+            </p>
+            <p>
+                Through engaging discussions, educational content, awareness campaigns, and community projects, 
+                we are building a generation of informed, resilient, and compassionate young people ready to make 
+                meaningful contributions to their societies.
+            </p>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="values">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="section-divider"></div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-emoji">❤️</div>
+                <h4>Empathy</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🌍</div>
+                <h4>Inclusion</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🎓</div>
+                <h4>Learning</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🤝</div>
+                <h4>Respect</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">✨</div>
+                <h4>Growth</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🫂</div>
+                <h4>Community</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="about">
+        <h2 class="section-title">Our Initiatives</h2>
+        <div class="section-divider"></div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-emoji">🧠</div>
+                <h4>Mental Health Awareness</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🔥</div>
+                <h4>Weekly Hot Topics</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">💬</div>
+                <h4>Teen Discussions</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">👑</div>
+                <h4>Leadership Development</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🤗</div>
+                <h4>Community Building</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">📚</div>
+                <h4>Educational Resources</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">🌱</div>
+                <h4>Peer Support</h4>
+            </div>
+            <div class="value-card">
+                <div class="value-emoji">📢</div>
+                <h4>Youth Advocacy</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Discussions Section -->
+    <section class="discussions" id="discussions">
+        <h2 class="section-title">Key Discussion Topics</h2>
+        <p class="section-subtitle">Meaningful conversations addressing real-life challenges teenagers face</p>
+        <div class="section-divider"></div>
+        <div class="discussions-grid">
+            <div class="discussion-card">
+                <h3>💔 Mental Health Matters</h3>
+                <p>Breaking stigma surrounding anxiety, depression, stress, and emotional wellbeing with open dialogue and support.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>💕 Dating & Relationships</h3>
+                <p>Exploring healthy friendships, boundaries, emotional connections, peer pressure, and building self-worth.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>⚖️ Feminism & Gender Equality</h3>
+                <p>Fostering conversations about equality, challenging stereotypes, and promoting mutual respect.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>🩺 Reproductive Health</h3>
+                <p>Providing age-appropriate information to help teenagers make informed decisions about their bodies and health.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>🛡️ Bullying & Cyberbullying</h3>
+                <p>Identifying harmful behaviors and building strategies for safer communities online and offline.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>📚 Academic Pressure</h3>
+                <p>Developing strategies for managing stress, meeting expectations, and achieving healthy academic-life balance.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>🪞 Identity & Self-Esteem</h3>
+                <p>Helping teenagers understand themselves, build confidence, and embrace their authentic identity.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>📱 Social Media & Digital Life</h3>
+                <p>Examining how technology influences relationships, emotions, and daily life in meaningful ways.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>🦸 Leadership & Volunteering</h3>
+                <p>Empowering teenagers to become agents of change in their schools and communities.</p>
+            </div>
+            <div class="discussion-card">
+                <h3>🎯 Life Skills & Career</h3>
+                <p>Preparing for the future, exploring career paths, and developing essential life competencies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Voices Section -->
+    <section class="voices">
+        <h2 class="section-title">Community Voices</h2>
+        <p class="section-subtitle">What members are saying about their experience</p>
+        <div class="section-divider"></div>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p>"Teens Renewed helped me realize I wasn't alone in my struggles. This community truly understands what we're going through."</p>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p>"The discussions are real, relatable, and genuinely educational. I've learned so much and made meaningful connections."</p>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p>"I've become significantly more confident discussing mental health because of this supportive community and thoughtful conversations."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section class="team" id="team">
+        <h2 class="section-title">Our Leadership</h2>
+        <p class="section-subtitle">Meet the visionary leaders driving Teens Renewed forward</p>
+        <div class="section-divider"></div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👩‍💼</div>
+                <h3>Tammy Gift Ibitoru</h3>
+                <p class="role">Founder & Executive Director</p>
+                <p>
+                    Tammy Gift Ibitoru is a dedicated student leader and youth advocate who established Teens Renewed to create transformative 
+                    safe spaces where teenagers can learn, express themselves, and grow into confident leaders. Driven by a deep passion for 
+                    empowering young people, she focuses on mental health awareness, leadership development, education, and fostering meaningful 
+                    conversations that address real issues affecting teenagers.
+                </p>
+                <p>
+                    Beyond Teens Renewed, Tammy founded Girls Renewed, an initiative dedicated to empowering girls through mentorship, 
+                    confidence-building, and personal development. She is passionate about using leadership as a catalyst for positive change 
+                    and aspires to study Electrical Engineering while expanding the impact of youth development and social advocacy initiatives.
+                </p>
+                <div class="interests-title">Areas of Focus</div>
+                <ul class="interests-list">
+                    <li>Youth Leadership & Empowerment</li>
+                    <li>Mental Health Advocacy</li>
+                    <li>Community Development</li>
+                    <li>Education & Public Speaking</li>
+                    <li>Women's Empowerment</li>
+                    <li>Social Impact & Change</li>
+                </ul>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👨‍⚖️</div>
+                <h3>Joseph Aderinsola</h3>
+                <p class="role">Co-Founder</p>
+                <p>
+                    Joseph Aderinsola is an accomplished secondary school student based in Lagos, Nigeria, with a clear vision and passion 
+                    for youth development, leadership, and creating meaningful social impact. As an aspiring lawyer, he is committed to 
+                    advocating for justice and positive change in society. Joseph believes deeply in the power of empowering teenagers through 
+                    meaningful conversations, quality education, and community engagement.
+                </p>
+                <p>
+                    As Co-Founder of Teens Renewed, Joseph works collaboratively with the leadership team to build a nurturing and supportive 
+                    community where teenagers can engage in important discussions, develop essential leadership skills, and access valuable 
+                    opportunities for personal growth. His long-term vision is to pursue a legal career where he can amplify his voice as an 
+                    advocate for justice and sustainable positive change.
+                </p>
+                <div class="interests-title">Areas of Focus</div>
+                <ul class="interests-list">
+                    <li>Youth Development & Empowerment</li>
+                    <li>Leadership Development</li>
+                    <li>Law & Advocacy</li>
+                    <li>Education & Learning</li>
+                    <li>Community Service</li>
+                    <li>Social Impact & Justice</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Get In Touch</h2>
+        <p class="contact-intro">We'd love to hear from you. Have questions or want to learn more about our initiatives?</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p><a href="tel:09131250407">+234 913 125 0407</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:teensrenewed1@gmail.com">teensrenewed1@gmail.com</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>Lagos, Nigeria</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; font-size: 1.1rem;">Follow Us On Social Media</h3>
+        <div class="social-links">
+            <a href="https://www.tiktok.com/@teens.renewed" class="social-link">🎵 TikTok @teens.renewed</a>
+            <a href="https://www.instagram.com/teensrenewed" class="social-link">📸 Instagram @TEENSRENEWED</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright">&copy; 2024 TEENS RENEWED. All Rights Reserved.</p>
+        <p>A youth-led initiative dedicated to creating safe spaces for teenage development and community empowerment.</p>
+        <p>Founded by Tammy Gift Ibitoru | Co-Founded by Joseph Aderinsola</p>
+    </footer>
+</body>
+</html>
