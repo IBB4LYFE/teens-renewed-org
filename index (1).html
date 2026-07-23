@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teens Renewed - Empowering Youth Across Nigeria</title>
+    <title>Teens Renewed - Empowering Teens. Inspiring Change.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -11,194 +13,247 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.7;
-            color: #2D3436;
-            letter-spacing: 0.3px;
-        }
-
         :root {
-            --primary-blue: #0066CC;
-            --accent-coral: #E74C3C;
-            --accent-yellow: #F39C12;
-            --accent-teal: #1ABC9C;
-            --light-bg: #F5F7FA;
-            --dark-text: #1A1A1A;
+            --primary-purple: #7C3AED;
+            --lavender: #E9D5FF;
+            --primary-blue: #2563EB;
             --white: #FFFFFF;
-            --gray: #95A5A6;
-            --border: #ECF0F1;
+            --light-grey: #F9FAFB;
+            --light-lavender: #F3E8FF;
+            --light-blue: #EFF6FF;
+            --dark-text: #111827;
+            --gray-text: #6B7280;
+            --border: #E5E7EB;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
-        /* ========== HEADER ========== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
         header {
-            background: var(--white);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 100;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(224, 232, 255, 0.5);
+            animation: slideDown 0.6s ease-out;
         }
 
-        .header-top {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 0.7rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .header-top-left {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .header-top-right {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .header-top a {
-            color: var(--white);
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-
-        .header-top a:hover {
-            opacity: 0.8;
-        }
-
-        nav {
+        .nav-container {
             max-width: 1400px;
             margin: 0 auto;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 2rem;
         }
 
         .logo {
             font-size: 1.5rem;
             font-weight: 800;
-            color: var(--primary-blue);
-            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            letter-spacing: -0.5px;
         }
 
-        .logo-tagline {
-            font-size: 0.7rem;
-            color: var(--accent-coral);
-            font-weight: 600;
-            letter-spacing: 0.5px;
+        .logo:hover {
+            opacity: 0.9;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 2rem;
+            gap: 2.5rem;
         }
 
         nav a {
             color: var(--dark-text);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             font-size: 0.95rem;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            position: relative;
             padding: 0.5rem 0;
         }
 
-        nav a:hover {
-            color: var(--primary-blue);
-            border-bottom: 2px solid var(--accent-yellow);
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            transition: width 0.3s ease;
         }
 
-        .header-cta {
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
             display: flex;
             gap: 1rem;
         }
 
         .btn-donate {
-            background: var(--accent-coral);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 4px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s;
+            font-weight: 600;
             font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
         }
 
         .btn-donate:hover {
-            background: #C0392B;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+            box-shadow: var(--shadow-lg);
         }
 
-        /* ========== HERO SLIDER ========== */
-        .hero-slider {
-            position: relative;
-            height: 600px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            overflow: hidden;
+        .btn-donate:active {
+            transform: translateY(0);
         }
 
-        .hero-slide {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
             opacity: 0;
-            transition: opacity 0.8s ease-in-out;
         }
 
-        .hero-slide.active {
-            opacity: 1;
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
         }
 
-        .hero-image-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        /* ========== HERO SECTION ========== */
+        .hero {
+            margin-top: 70px;
+            height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
-            font-size: 1.1rem;
-            text-align: center;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
             position: relative;
+            overflow: hidden;
+            padding: 2rem;
         }
 
-        .hero-overlay {
+        .hero::before {
+            content: '';
             position: absolute;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
         }
 
         .hero-content {
             max-width: 800px;
             text-align: center;
-            color: var(--white);
-            z-index: 2;
-            padding: 2rem;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out;
         }
 
-        .hero-content h1 {
-            font-size: 3.5rem;
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
             font-weight: 900;
-            margin-bottom: 1rem;
             line-height: 1.2;
-            letter-spacing: -0.5px;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+            letter-spacing: -1px;
         }
 
-        .hero-content p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            font-weight: 500;
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--gray-text);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.6;
         }
 
         .hero-buttons {
@@ -212,46 +267,200 @@
             padding: 1rem 2.5rem;
             font-size: 1rem;
             border: none;
-            border-radius: 4px;
+            border-radius: 50px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
             text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
         }
 
         .btn-primary {
-            background: var(--accent-coral);
-            color: white;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
         }
 
         .btn-primary:hover {
-            background: #C0392B;
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow-xl);
         }
 
         .btn-secondary {
-            background: var(--accent-yellow);
-            color: var(--dark-text);
+            background: var(--light-lavender);
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            box-shadow: var(--shadow-sm);
         }
 
         .btn-secondary:hover {
-            background: #E67E22;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        /* ========== STATS BANNER ========== */
-        .stats-banner {
-            background: var(--primary-blue);
-            padding: 3rem 2rem;
+            background: var(--primary-purple);
             color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .stats-container {
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light-lavender);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+            margin: 0;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            height: 400px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ========== STATS SECTION ========== */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .stats-grid {
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
@@ -261,117 +470,85 @@
         }
 
         .stat-item h3 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: 900;
             margin-bottom: 0.5rem;
+            animation: countUp 2s ease-out forwards;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .stat-item p {
             font-size: 1rem;
             font-weight: 500;
-        }
-
-        /* ========== SECTIONS ========== */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            color: var(--dark-text);
-            font-weight: 900;
-            letter-spacing: -0.5px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.1rem;
-            color: var(--gray);
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .divider {
-            width: 80px;
-            height: 4px;
-            background: var(--accent-coral);
-            margin: 0 auto 3rem;
+            opacity: 0.9;
         }
 
         /* ========== WHAT WE DO SECTION ========== */
         .what-we-do {
-            background: var(--light-bg);
+            padding: 6rem 2rem;
+            background: var(--light-lavender);
         }
 
-        .what-we-do-grid {
+        .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .service-card {
             background: var(--white);
-            padding: 2.5rem;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
             text-align: center;
+            border: 1px solid rgba(124, 58, 237, 0.1);
         }
 
         .service-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-purple);
         }
 
         .service-icon {
             font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
         }
 
         .service-card h3 {
-            color: var(--dark-text);
-            margin-bottom: 1rem;
             font-size: 1.3rem;
             font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
         }
 
         .service-card p {
-            color: #5D6D7B;
-            line-height: 1.8;
+            color: var(--gray-text);
+            line-height: 1.7;
+            font-size: 0.95rem;
         }
 
-        /* ========== IMPACT SECTION WITH IMAGE ========== */
-        .impact-section {
+        /* ========== IMPACT SECTION ========== */
+        .impact {
+            padding: 6rem 2rem;
             background: var(--white);
         }
 
         .impact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
             align-items: center;
-            margin-top: 3rem;
-        }
-
-        .impact-image {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 400px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 1.2rem;
-            text-align: center;
-            padding: 2rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .impact-content h3 {
@@ -383,275 +560,336 @@
         }
 
         .impact-content p {
-            color: #5D6D7B;
-            line-height: 1.8;
+            font-size: 1rem;
+            color: var(--gray-text);
             margin-bottom: 1.5rem;
-            font-size: 1.05rem;
+            line-height: 1.8;
         }
 
         .impact-list {
             list-style: none;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
         }
 
         .impact-list li {
             padding: 0.8rem 0;
-            color: #5D6D7B;
+            color: var(--gray-text);
             padding-left: 2rem;
             position: relative;
+            font-size: 0.95rem;
         }
 
         .impact-list li::before {
             content: '✓';
             position: absolute;
             left: 0;
-            color: var(--accent-teal);
+            color: var(--primary-purple);
             font-weight: bold;
             font-size: 1.3rem;
         }
 
-        /* ========== DISCUSSION TOPICS SECTION ========== */
-        .topics-section {
-            background: var(--light-bg);
+        .impact-image {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            height: 400px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ========== TOPICS SECTION ========== */
+        .topics {
+            padding: 6rem 2rem;
+            background: var(--light-blue);
         }
 
         .topics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .topic-card {
             background: var(--white);
             padding: 2rem;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            border-left: 5px solid var(--primary-blue);
-            transition: all 0.3s;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border-left: 5px solid var(--primary-purple);
+            transition: all 0.3s ease;
         }
 
-        .topic-card:nth-child(2) { border-left-color: var(--accent-coral); }
-        .topic-card:nth-child(3) { border-left-color: var(--accent-yellow); }
-        .topic-card:nth-child(4) { border-left-color: var(--accent-teal); }
-        .topic-card:nth-child(5) { border-left-color: var(--primary-blue); }
-        .topic-card:nth-child(6) { border-left-color: var(--accent-coral); }
-        .topic-card:nth-child(7) { border-left-color: var(--accent-yellow); }
-        .topic-card:nth-child(8) { border-left-color: var(--accent-teal); }
-        .topic-card:nth-child(9) { border-left-color: var(--primary-blue); }
-        .topic-card:nth-child(10) { border-left-color: var(--accent-coral); }
+        .topic-card:nth-child(2) { border-left-color: var(--primary-blue); }
+        .topic-card:nth-child(3) { border-left-color: #EC4899; }
+        .topic-card:nth-child(4) { border-left-color: #F59E0B; }
+        .topic-card:nth-child(5) { border-left-color: #10B981; }
+        .topic-card:nth-child(6) { border-left-color: #06B6D4; }
+        .topic-card:nth-child(7) { border-left-color: #8B5CF6; }
+        .topic-card:nth-child(8) { border-left-color: #EF4444; }
+        .topic-card:nth-child(9) { border-left-color: #6366F1; }
+        .topic-card:nth-child(10) { border-left-color: var(--primary-purple); }
 
         .topic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
         }
 
         .topic-card h3 {
-            color: var(--dark-text);
-            margin-bottom: 1rem;
             font-size: 1.2rem;
             font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
         }
 
         .topic-card p {
-            color: #5D6D7B;
-            line-height: 1.8;
+            color: var(--gray-text);
+            line-height: 1.7;
             font-size: 0.95rem;
         }
 
         /* ========== STORIES SECTION ========== */
-        .stories-section {
+        .stories {
+            padding: 6rem 2rem;
             background: var(--white);
         }
 
         .stories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2.5rem;
-            margin-top: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .story-card {
-            border-radius: 4px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            background: var(--white);
         }
 
         .story-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: var(--shadow-xl);
         }
 
         .story-image {
             width: 100%;
             height: 250px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--white);
             font-size: 1rem;
             text-align: center;
+            padding: 1.5rem;
         }
 
         .story-content {
             padding: 2rem;
-            background: var(--white);
         }
 
         .story-content h3 {
-            color: var(--dark-text);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 700;
-        }
-
-        .story-content p {
-            color: #5D6D7B;
-            line-height: 1.7;
+            color: var(--dark-text);
             margin-bottom: 1rem;
         }
 
+        .story-content p {
+            color: var(--gray-text);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
         .read-more {
-            color: var(--primary-blue);
+            color: var(--primary-purple);
             font-weight: 700;
             text-decoration: none;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .read-more:hover {
-            color: var(--accent-coral);
+            gap: 1rem;
+            color: var(--primary-blue);
         }
 
-        /* ========== TEAM SECTION WITH IMAGES ========== */
-        .team-section {
-            background: var(--light-bg);
+        /* ========== TEAM SECTION ========== */
+        .team {
+            padding: 6rem 2rem;
+            background: var(--light-grey);
         }
 
         .team-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .team-card {
             background: var(--white);
-            border-radius: 4px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
         }
 
         .team-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
         }
 
         .team-image {
             width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--white);
-            font-size: 3.5rem;
+            font-size: 4rem;
         }
 
         .team-info {
             padding: 2rem;
+            text-align: center;
         }
 
         .team-info h3 {
-            color: var(--dark-text);
             font-size: 1.3rem;
             font-weight: 800;
-            margin-bottom: 0.3rem;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
         }
 
         .team-role {
-            color: var(--accent-coral);
+            color: var(--primary-purple);
             font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             letter-spacing: 1px;
             margin-bottom: 1rem;
         }
 
         .team-info p {
-            color: #5D6D7B;
-            line-height: 1.7;
-            font-size: 0.95rem;
+            color: var(--gray-text);
+            line-height: 1.6;
+            font-size: 0.9rem;
             margin-bottom: 1rem;
         }
 
         .interests {
             list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
             margin-top: 1rem;
         }
 
         .interests li {
-            padding: 0.3rem 0;
-            color: #5D6D7B;
-            font-size: 0.9rem;
-        }
-
-        .interests li::before {
-            content: '◆ ';
-            color: var(--accent-coral);
-            margin-right: 0.5rem;
-            font-size: 0.6rem;
+            background: var(--light-lavender);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            color: var(--primary-purple);
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
         /* ========== CONTACT SECTION ========== */
-        .contact-section {
-            background: var(--primary-blue);
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
             color: var(--white);
-            text-align: center;
         }
 
-        .contact-section .section-title {
+        .contact .section-title {
             color: var(--white);
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
         }
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
             margin-top: 3rem;
         }
 
         .contact-card {
             background: rgba(255, 255, 255, 0.1);
-            padding: 2.5rem;
-            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            text-align: center;
         }
 
         .contact-card:hover {
             background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
         .contact-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .contact-card p {
-            font-size: 1.05rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
         }
 
         .contact-card a {
-            color: var(--accent-yellow);
+            color: var(--lavender);
             text-decoration: none;
             font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--white);
+            text-decoration: underline;
         }
 
         .social-links {
@@ -660,41 +898,56 @@
             justify-content: center;
             margin-top: 3rem;
             flex-wrap: wrap;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .social-link {
             background: rgba(255, 255, 255, 0.2);
-            padding: 1rem 2rem;
-            border-radius: 4px;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
             color: var(--white);
             text-decoration: none;
             font-weight: 700;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
             border: 1px solid rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .social-link:hover {
-            background: var(--accent-yellow);
-            color: var(--dark-text);
+            background: var(--white);
+            color: var(--primary-purple);
             transform: translateY(-2px);
         }
 
         /* ========== CTA SECTION ========== */
-        .cta-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: var(--white);
+        .cta {
+            background: var(--white);
+            padding: 5rem 2rem;
             text-align: center;
-            padding: 4rem 2rem;
         }
 
-        .cta-section h2 {
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
             font-size: 2.5rem;
-            margin-bottom: 1rem;
             font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .cta-section p {
-            font-size: 1.2rem;
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--gray-text);
             margin-bottom: 2rem;
         }
 
@@ -702,7 +955,7 @@
         footer {
             background: var(--dark-text);
             color: var(--white);
-            padding: 3rem 2rem 2rem;
+            padding: 4rem 2rem 2rem;
         }
 
         .footer-container {
@@ -710,118 +963,327 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            gap: 3rem;
+            margin-bottom: 3rem;
         }
 
         .footer-section h4 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
             font-weight: 700;
-            color: var(--accent-yellow);
+            color: var(--lavender);
         }
 
         .footer-section ul {
             list-style: none;
         }
 
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
         .footer-section a {
-            color: #BDC3C7;
+            color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
             font-size: 0.9rem;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
         }
 
         .footer-section a:hover {
-            color: var(--accent-yellow);
+            color: var(--lavender);
+            padding-left: 0.3rem;
         }
 
         .footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 2rem;
             text-align: center;
-            color: #BDC3C7;
+            color: rgba(255, 255, 255, 0.6);
             font-size: 0.9rem;
         }
 
         /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
-            .hero-content h1 { font-size: 2rem; }
-            .section-title { font-size: 2rem; }
-            nav ul { flex-direction: column; gap: 1rem; }
-            .impact-grid { grid-template-columns: 1fr; }
-            .header-top { flex-direction: column; gap: 1rem; }
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: var(--white);
+                border-bottom: 1px solid var(--border);
+                padding: 1.5rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            nav ul.active ~ .nav-buttons {
+                display: flex;
+                position: absolute;
+                top: auto;
+                bottom: 20px;
+                flex-direction: column;
+                width: calc(100% - 3rem);
+            }
+
+            .hero {
+                margin-top: 60px;
+                height: auto;
+                min-height: 80vh;
+                padding: 3rem 1.5rem;
+            }
+
+            .about-grid,
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid,
+            .topics-grid,
+            .stories-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                margin-top: 60px;
+                min-height: 70vh;
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .about,
+            .impact,
+            .topics,
+            .stories,
+            .team,
+            .contact,
+            .what-we-do {
+                padding: 3rem 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+
+            .footer-container {
+                gap: 1.5rem;
+            }
+        }
+
+        /* ========== SMOOTH SCROLL & ANIMATIONS ========== */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .slide-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .scale-hover {
+            transition: transform 0.3s ease;
+        }
+
+        .scale-hover:hover {
+            transform: scale(1.02);
         }
     </style>
 </head>
 <body>
-    <!-- ========== HEADER ========== -->
+    <!-- ========== HEADER & NAVIGATION ========== -->
     <header>
-        <div class="header-top">
-            <div class="header-top-left">
-                <span>🌍 Creating Safe Spaces for Nigerian Teenagers</span>
-            </div>
-            <div class="header-top-right">
-                <a href="#contact">Contact</a>
-                <a href="#contact">Newsletter</a>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-heart"></i>
+                <span>TEENS RENEWED</span>
+            </a>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#what-we-do">What We Do</a></li>
+                    <li><a href="#impact">Our Impact</a></li>
+                    <li><a href="#topics">Topics</a></li>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Get Involved</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="#contact" class="btn-donate">Donate Now</a>
+                </div>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
-
-        <nav>
-            <div>
-                <div class="logo">TEENS RENEWED</div>
-                <div class="logo-tagline">Youth Empowerment Initiative</div>
-            </div>
-            <ul>
-                <li><a href="#what-we-do">What We Do</a></li>
-                <li><a href="#impact">Our Impact</a></li>
-                <li><a href="#topics">Topics</a></li>
-                <li><a href="#stories">Stories</a></li>
-                <li><a href="#team">Team</a></li>
-                <li><a href="#contact">Get Involved</a></li>
-            </ul>
-            <div class="header-cta">
-                <a href="#contact" class="btn-donate">DONATE NOW</a>
-            </div>
-        </nav>
     </header>
 
-    <!-- ========== HERO SLIDER ========== -->
-    <section class="hero-slider">
-        <div class="hero-slide active">
-            <div class="hero-image-placeholder">
-                [INSERT HERO IMAGE - Teenagers in a community setting]
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Empowering Teens. Inspiring Change.</h1>
+            <p class="hero-subtitle">Creating safe spaces where teenagers can grow, speak, heal and lead.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-heart"></i>
+                    Join Our Community
+                </a>
+                <a href="#impact" class="btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    Learn More
+                </a>
             </div>
-            <div class="hero-overlay">
-                <div class="hero-content">
-                    <h1>Every Teenager Deserves to Be Heard</h1>
-                    <p>Creating safe spaces where young people learn, grow, and inspire change</p>
-                    <div class="hero-buttons">
-                        <a href="#contact" class="btn-primary">Get Involved</a>
-                        <a href="#impact" class="btn-secondary">Learn More</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-purple);">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">About Teens Renewed</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">We're a youth-led nonprofit creating safe spaces for Nigerian teenagers to grow, learn, and lead</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>We Believe Every Teen Has Potential</h3>
+                    <p>Teens Renewed is building a movement where young people across Nigeria have access to safe spaces to discuss important issues, develop leadership skills, and discover their potential.</p>
+                    <p>Through our youth-led initiatives, we're creating real change in how teenagers approach mental health, education, relationships, and social responsibility.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-text">
+                                <h4>Youth-Led</h4>
+                                <p>100% driven by teenagers</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🌍</div>
+                            <div class="feature-text">
+                                <h4>Community Focused</h4>
+                                <p>Creating real impact</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🤝</div>
+                            <div class="feature-text">
+                                <h4>Inclusive Spaces</h4>
+                                <p>Everyone is welcome</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💡</div>
+                            <div class="feature-text">
+                                <h4>Empowering</h4>
+                                <p>Building confidence</p>
+                            </div>
+                        </div>
                     </div>
+                </div>
+                <div class="about-image">
+                    [INSERT IMAGE - Teenagers in a community setting]
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== STATS BANNER ========== -->
-    <section class="stats-banner">
-        <div class="stats-container">
+    <!-- ========== STATS SECTION ========== -->
+    <section class="stats">
+        <div class="stats-grid">
             <div class="stat-item">
-                <h3>2000+</h3>
+                <h3 data-target="2000">0</h3>
                 <p>Active Community Members</p>
             </div>
             <div class="stat-item">
-                <h3>50+</h3>
+                <h3 data-target="50">0</h3>
                 <p>Impactful Discussions</p>
             </div>
             <div class="stat-item">
-                <h3>100%</h3>
+                <h3 data-target="100">0</h3>
                 <p>Youth-Led Initiative</p>
             </div>
             <div class="stat-item">
-                <h3>15+</h3>
+                <h3 data-target="15">0</h3>
                 <p>Life-Changing Topics</p>
             </div>
         </div>
@@ -829,238 +1291,281 @@
 
     <!-- ========== WHAT WE DO ========== -->
     <section class="what-we-do" id="what-we-do">
-        <h2 class="section-title">What We Do</h2>
-        <div class="divider"></div>
-        <p class="section-subtitle">Our core initiatives designed to empower and educate teenagers across Nigeria</p>
-
-        <div class="what-we-do-grid">
-            <div class="service-card">
-                <div class="service-icon">🧠</div>
-                <h3>Mental Health Awareness</h3>
-                <p>Breaking stigma and promoting emotional wellbeing through open conversations.</p>
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">What We Do</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">Our core initiatives designed to empower and educate teenagers across Nigeria</p>
             </div>
-            <div class="service-card">
-                <div class="service-icon">💬</div>
-                <h3>Teen Discussions</h3>
-                <p>Safe spaces for meaningful conversations about real-life challenges teenagers face.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">👑</div>
-                <h3>Leadership Development</h3>
-                <p>Building confident leaders ready to make positive change in their communities.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📚</div>
-                <h3>Educational Resources</h3>
-                <p>Providing quality content and materials to support teenage development.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🤗</div>
-                <h3>Community Building</h3>
-                <p>Creating inclusive spaces where every voice is valued and heard.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📢</div>
-                <h3>Youth Advocacy</h3>
-                <p>Empowering teenagers to become agents of change in their schools and communities.</p>
+            <div class="services-grid">
+                <div class="service-card scale-hover">
+                    <div class="service-icon">🧠</div>
+                    <h3>Mental Health Advocacy</h3>
+                    <p>Breaking stigma and promoting emotional wellbeing through open conversations and peer support.</p>
+                </div>
+                <div class="service-card scale-hover">
+                    <div class="service-icon">💬</div>
+                    <h3>Teen Voices</h3>
+                    <p>Safe spaces for meaningful conversations about real-life challenges teenagers face every day.</p>
+                </div>
+                <div class="service-card scale-hover">
+                    <div class="service-icon">👑</div>
+                    <h3>Leadership Development</h3>
+                    <p>Building confident leaders ready to make positive change in their communities.</p>
+                </div>
+                <div class="service-card scale-hover">
+                    <div class="service-icon">🌍</div>
+                    <h3>Community Outreach</h3>
+                    <p>Creating inclusive spaces where every voice is valued, heard, and respected.</p>
+                </div>
+                <div class="service-card scale-hover">
+                    <div class="service-icon">📚</div>
+                    <h3>Educational Programmes</h3>
+                    <p>Providing quality content and resources to support teenage development and growth.</p>
+                </div>
+                <div class="service-card scale-hover">
+                    <div class="service-icon">📢</div>
+                    <h3>Youth Advocacy</h3>
+                    <p>Empowering teenagers to become agents of change in their schools and communities.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ========== IMPACT SECTION ========== -->
-    <section class="impact-section" id="impact">
-        <div class="impact-grid">
-            <div class="impact-image">
-                [INSERT IMAGE - Community gathering or leadership activity]
+    <section class="impact" id="impact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Our Impact</h2>
+                <div class="divider"></div>
             </div>
-            <div class="impact-content">
-                <h3>Empowering a Generation of Leaders</h3>
-                <p>
-                    Teens Renewed is building a movement where young people across Nigeria have access to safe spaces 
-                    to discuss important issues, develop leadership skills, and discover their potential.
-                </p>
-                <p>
-                    Through our youth-led initiatives, we're creating real change in how teenagers approach mental health, 
-                    education, relationships, and social responsibility.
-                </p>
-                <ul class="impact-list">
-                    <li>Mental health advocacy & emotional wellbeing</li>
-                    <li>Leadership and personal development</li>
-                    <li>Safe spaces for open dialogue</li>
-                    <li>Community service opportunities</li>
-                    <li>Educational support and resources</li>
-                    <li>Peer support networks</li>
-                </ul>
+            <div class="impact-grid">
+                <div class="impact-image">
+                    [INSERT IMAGE - Community gathering or leadership activity]
+                </div>
+                <div class="impact-content">
+                    <h3>Empowering a Generation of Leaders</h3>
+                    <p>Teens Renewed is building a movement where young people across Nigeria have access to safe spaces to discuss important issues, develop leadership skills, and discover their potential.</p>
+                    <p>Through our youth-led initiatives, we're creating real change in how teenagers approach mental health, education, relationships, and social responsibility.</p>
+                    <ul class="impact-list">
+                        <li>Mental health advocacy & emotional wellbeing</li>
+                        <li>Leadership and personal development</li>
+                        <li>Safe spaces for open dialogue</li>
+                        <li>Community service opportunities</li>
+                        <li>Educational support and resources</li>
+                        <li>Peer support networks</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ========== DISCUSSION TOPICS ========== -->
-    <section class="topics-section" id="topics">
-        <h2 class="section-title">Popular Discussion Topics</h2>
-        <div class="divider"></div>
-        <p class="section-subtitle">Real conversations about real issues affecting teenagers today</p>
-
-        <div class="topics-grid">
-            <div class="topic-card">
-                <h3>💔 Mental Health Matters</h3>
-                <p>Breaking stigma surrounding anxiety, depression, stress, and emotional wellbeing.</p>
+    <section class="topics" id="topics">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Popular Discussion Topics</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">Real conversations about real issues affecting teenagers today</p>
             </div>
-            <div class="topic-card">
-                <h3>💕 Dating & Relationships</h3>
-                <p>Healthy friendships, boundaries, crushes, peer pressure and self-worth.</p>
-            </div>
-            <div class="topic-card">
-                <h3>⚖️ Feminism & Gender Equality</h3>
-                <p>Open conversations about equality, stereotypes and mutual respect.</p>
-            </div>
-            <div class="topic-card">
-                <h3>🩺 Reproductive Health</h3>
-                <p>Age-appropriate discussions that help teenagers make informed decisions.</p>
-            </div>
-            <div class="topic-card">
-                <h3>🛡️ Bullying & Cyberbullying</h3>
-                <p>Creating safer communities online and offline.</p>
-            </div>
-            <div class="topic-card">
-                <h3>📚 Academic Pressure</h3>
-                <p>Managing stress and finding healthy academic-life balance.</p>
-            </div>
-            <div class="topic-card">
-                <h3>🪞 Identity & Self-Esteem</h3>
-                <p>Building confidence and embracing authentic identity.</p>
-            </div>
-            <div class="topic-card">
-                <h3>📱 Social Media & Digital Life</h3>
-                <p>How technology shapes our emotions and daily lives.</p>
-            </div>
-            <div class="topic-card">
-                <h3>🦸 Leadership & Volunteering</h3>
-                <p>Becoming changemakers in schools and communities.</p>
-            </div>
-            <div class="topic-card">
-                <h3>🎯 Life Skills & Career</h3>
-                <p>Preparing for the future and exploring career paths.</p>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h3>💔 Mental Health Matters</h3>
+                    <p>Breaking stigma surrounding anxiety, depression, stress, and emotional wellbeing.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>💕 Dating & Relationships</h3>
+                    <p>Healthy friendships, boundaries, crushes, peer pressure and self-worth.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>⚖️ Feminism & Gender Equality</h3>
+                    <p>Open conversations about equality, stereotypes and mutual respect.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>🩺 Reproductive Health</h3>
+                    <p>Age-appropriate discussions that help teenagers make informed decisions.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>🛡️ Bullying & Cyberbullying</h3>
+                    <p>Creating safer communities online and offline.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>📚 Academic Pressure</h3>
+                    <p>Managing stress and finding healthy academic-life balance.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>🪞 Identity & Self-Esteem</h3>
+                    <p>Building confidence and embracing authentic identity.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>📱 Social Media & Digital Life</h3>
+                    <p>How technology shapes our emotions and daily lives.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>🦸 Leadership & Volunteering</h3>
+                    <p>Becoming changemakers in schools and communities.</p>
+                </div>
+                <div class="topic-card">
+                    <h3>🎯 Life Skills & Career</h3>
+                    <p>Preparing for the future and exploring career paths.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ========== SUCCESS STORIES ========== -->
-    <section class="stories-section" id="stories">
-        <h2 class="section-title">Success Stories</h2>
-        <div class="divider"></div>
-        <p class="section-subtitle">Hear from members whose lives have been transformed by Teens Renewed</p>
-
-        <div class="stories-grid">
-            <div class="story-card">
-                <div class="story-image">
-                    [INSERT STORY IMAGE 1 - Teenager testimonial]
-                </div>
-                <div class="story-content">
-                    <h3>Finding My Voice</h3>
-                    <p>"Before Teens Renewed, I felt alone with my struggles. Now I'm confident speaking about mental health and supporting others in the community."</p>
-                    <a href="#" class="read-more">Read Full Story →</a>
-                </div>
+    <section class="stories" id="stories">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Success Stories</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">Hear from members whose lives have been transformed by Teens Renewed</p>
             </div>
-
-            <div class="story-card">
-                <div class="story-image">
-                    [INSERT STORY IMAGE 2 - Community impact]
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-image">
+                        [INSERT STORY IMAGE 1 - Teenager testimonial]
+                    </div>
+                    <div class="story-content">
+                        <h3>Finding My Voice</h3>
+                        <p>"Before Teens Renewed, I felt alone with my struggles. Now I'm confident speaking about mental health and supporting others in the community."</p>
+                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
                 </div>
-                <div class="story-content">
-                    <h3>Breaking Stigma</h3>
-                    <p>"The discussions are so real and relatable. We talk about things that actually matter to teenagers, not what adults think we should care about."</p>
-                    <a href="#" class="read-more">Read Full Story →</a>
+                <div class="story-card">
+                    <div class="story-image">
+                        [INSERT STORY IMAGE 2 - Community impact]
+                    </div>
+                    <div class="story-content">
+                        <h3>Breaking Stigma</h3>
+                        <p>"The discussions are so real and relatable. We talk about things that actually matter to teenagers, not what adults think we should care about."</p>
+                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
                 </div>
-            </div>
-
-            <div class="story-card">
-                <div class="story-image">
-                    [INSERT STORY IMAGE 3 - Leadership development]
-                </div>
-                <div class="story-content">
-                    <h3>Becoming a Leader</h3>
-                    <p>"Teens Renewed gave me the tools to lead my school's mental health awareness campaign. I'm making real change now."</p>
-                    <a href="#" class="read-more">Read Full Story →</a>
+                <div class="story-card">
+                    <div class="story-image">
+                        [INSERT STORY IMAGE 3 - Leadership development]
+                    </div>
+                    <div class="story-content">
+                        <h3>Becoming a Leader</h3>
+                        <p>"Teens Renewed gave me the tools to lead my school's mental health awareness campaign. I'm making real change now."</p>
+                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== LEADERSHIP TEAM ========== -->
-    <section class="team-section" id="team">
-        <h2 class="section-title">Meet Our Leadership</h2>
-        <div class="divider"></div>
-        <p class="section-subtitle">Visionary young leaders driving the Teens Renewed movement</p>
-
-        <div class="team-grid">
-            <div class="team-card">
-                <div class="team-image">
-                    👩‍💼
-                </div>
-                <div class="team-info">
-                    <h3>Tammy Gift Ibitoru</h3>
-                    <div class="team-role">Founder & Executive Director</div>
-                    <p>Student leader and youth advocate passionate about creating safe spaces for teenage empowerment and mental health advocacy. Founder of Girls Renewed.</p>
-                    <ul class="interests">
-                        <li>Youth Leadership</li>
-                        <li>Mental Health Advocacy</li>
-                        <li>Women's Empowerment</li>
-                    </ul>
-                </div>
+    <!-- ========== TEAM SECTION ========== -->
+    <section class="team" id="team">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Meet Our Leadership</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">Visionary young leaders driving the Teens Renewed movement</p>
             </div>
-
-            <div class="team-card">
-                <div class="team-image">
-                    👨‍⚖️
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">👩‍💼</div>
+                    <div class="team-info">
+                        <h3>Founder & Executive Lead</h3>
+                        <p class="team-role">Visionary</p>
+                        <p>Passionate about creating safe spaces for teenage mental health and empowerment across Nigeria.</p>
+                        <ul class="interests">
+                            <li>Mental Health</li>
+                            <li>Youth Leadership</li>
+                            <li>Community Building</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="team-info">
-                    <h3>Joseph Aderinsola</h3>
-                    <div class="team-role">Co-Founder</div>
-                    <p>Aspiring lawyer and passionate youth advocate dedicated to leadership development and social change. Committed to using his voice for justice.</p>
-                    <ul class="interests">
-                        <li>Youth Development</li>
-                        <li>Law & Advocacy</li>
-                        <li>Community Service</li>
-                    </ul>
+                <div class="team-card">
+                    <div class="team-image">👨‍💼</div>
+                    <div class="team-info">
+                        <h3>Programme Director</h3>
+                        <p class="team-role">Leadership</p>
+                        <p>Oversees all youth empowerment and educational initiatives with a focus on impact and sustainability.</p>
+                        <ul class="interests">
+                            <li>Education</li>
+                            <li>Programme Design</li>
+                            <li>Impact Measurement</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">👩‍🦰</div>
+                    <div class="team-info">
+                        <h3>Community Manager</h3>
+                        <p class="team-role">Engagement</p>
+                        <p>Builds and nurtures our vibrant community, ensuring every voice is heard and valued.</p>
+                        <ul class="interests">
+                            <li>Community Care</li>
+                            <li>Engagement</li>
+                            <li>Support Networks</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ========== CTA SECTION ========== -->
-    <section class="cta-section">
-        <h2>Ready to Join the Movement?</h2>
-        <p>Be part of a community transforming how teenagers approach life, leadership, and personal growth.</p>
-        <div style="margin-top: 2rem;">
-            <a href="#contact" class="btn-primary" style="background: var(--accent-yellow); color: var(--dark-text);">Get Started Today</a>
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Join the Movement?</h2>
+            <p>Be part of a community that's changing how teenagers think about mental health, leadership, and social change.</p>
+            <a href="#contact" class="btn-primary">
+                <i class="fas fa-heart"></i>
+                Get Involved Today
+            </a>
         </div>
     </section>
 
-    <!-- ========== CONTACT & GET INVOLVED ========== -->
-    <section class="contact-section" id="contact">
-        <h2 class="section-title">Get In Touch & Get Involved</h2>
-        <div class="divider" style="background: var(--accent-yellow);"></div>
-
-        <div class="contact-grid">
-            <div class="contact-card">
-                <h3>📞 Call Us</h3>
-                <p><a href="tel:09131250407">+234 913 125 0407</a></p>
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="divider"></div>
+                <p class="section-subtitle">Have questions? Want to collaborate? Let's talk!</p>
             </div>
-            <div class="contact-card">
-                <h3>📧 Email</h3>
-                <p><a href="mailto:teensrenewed1@gmail.com">teensrenewed1@gmail.com</a></p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>Get in touch with our team</p>
+                    <a href="mailto:hello@teensrenewed.org">hello@teensrenewed.org</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>Call us during business hours</p>
+                    <a href="tel:+2341234567890">+234 (123) 456-7890</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Based in Nigeria</p>
+                    <p>Growing nationwide</p>
+                </div>
             </div>
-            <div class="contact-card">
-                <h3>📍 Location</h3>
-                <p>Lagos, Nigeria</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/teensrenewed" class="social-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                    Instagram
+                </a>
+                <a href="https://www.tiktok.com/@teensrenewed" class="social-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-tiktok"></i>
+                    TikTok
+                </a>
+                <a href="https://www.linkedin.com/company/teensrenewed" class="social-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn
+                </a>
+                <a href="mailto:hello@teensrenewed.org" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </a>
             </div>
-        </div>
-
-        <div class="social-links">
-            <a href="https://www.tiktok.com/@teens.renewed" class="social-link">🎵 TikTok @teens.renewed</a>
-            <a href="https://www.instagram.com/teensrenewed" class="social-link">📸 Instagram @TEENSRENEWED</a>
-            <a href="#" class="social-link">📧 Join Newsletter</a>
         </div>
     </section>
 
@@ -1070,45 +1575,162 @@
             <div class="footer-section">
                 <h4>About</h4>
                 <ul>
-                    <li><a href="#">Our Mission</a></li>
-                    <li><a href="#">Our Vision</a></li>
-                    <li><a href="#">Core Values</a></li>
-                    <li><a href="#">Our Team</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>What We Do</h4>
-                <ul>
-                    <li><a href="#">Our Initiatives</a></li>
-                    <li><a href="#">Discussion Topics</a></li>
-                    <li><a href="#">Resources</a></li>
-                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#home">About Us</a></li>
+                    <li><a href="#what-we-do">What We Do</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#impact">Our Impact</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4>Get Involved</h4>
                 <ul>
-                    <li><a href="#">Join Community</a></li>
-                    <li><a href="#">Volunteer</a></li>
-                    <li><a href="#">Partner With Us</a></li>
-                    <li><a href="#">Donate</a></li>
+                    <li><a href="#contact">Donate</a></li>
+                    <li><a href="#contact">Join Community</a></li>
+                    <li><a href="#topics">Discussion Topics</a></li>
+                    <li><a href="#stories">Success Stories</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>Policies</h4>
+                <h4>Connect</h4>
                 <ul>
+                    <li><a href="https://www.instagram.com/teensrenewed" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@teensrenewed" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.linkedin.com/company/teensrenewed" target="_blank">LinkedIn</a></li>
+                    <li><a href="mailto:hello@teensrenewed.org">Email</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
-                    <li><a href="#">Accessibility</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Terms of Service</a></li>
                 </ul>
             </div>
         </div>
-
         <div class="footer-bottom">
-            <p>&copy; 2024 TEENS RENEWED. All Rights Reserved. | Founded by Tammy Gift Ibitoru | Co-Founded by Joseph Aderinsola</p>
-            <p>A youth-led initiative creating safe spaces for teenage development, empowerment, and positive social change across Nigeria.</p>
+            <p>&copy; 2026 Teens Renewed. All rights reserved. | Building safe spaces for Nigerian teenagers 💜</p>
         </div>
     </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Animate stat counters
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('[data-target]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + (target === 100 ? '%' : '+');
+                    }
+                };
+
+                // Start animation when element comes into view
+                const counterObserver = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCounter();
+                        counterObserver.unobserve(counter);
+                    }
+                }, { threshold: 0.5 });
+
+                counterObserver.observe(counter);
+            });
+        };
+
+        animateCounters();
+
+        // Header scroll effect
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            lastScrollY = window.scrollY;
+            
+            if (lastScrollY > 50) {
+                header.style.boxShadow = 'var(--shadow-md)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Active nav link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (lastScrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--primary-purple)';
+                } else {
+                    link.style.color = 'var(--dark-text)';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
